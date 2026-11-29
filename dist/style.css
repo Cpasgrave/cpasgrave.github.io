@@ -185,6 +185,20 @@ h1 {
   margin: 2rem auto 0;
 }
 
+.section-nav--carnets { width: min(100%, 35rem); }
+.section-nav--carnets > .project { width: min(100%, 17rem); justify-self: center; }
+.folder-festival-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 30rem) {
+  .section-nav--carnets { width: min(100%, 17rem); }
+  .folder-festival-links { grid-template-columns: 1fr; }
+}
+
 .project--section {
   justify-content: center;
   font: 600 1.75rem/1.1 var(--display);
