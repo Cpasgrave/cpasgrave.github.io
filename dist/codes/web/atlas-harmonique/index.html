@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101416">
+  <title>Atelier de composition · Atlas harmonique</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="composition.css">
+  <script defer src="musique.js"></script>
+  <script defer src="lecture.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="atelier.js"></script>
+</head>
+<body class="studio">
+  <header class="masthead">
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12.5"/><path d="m20 7.5 12.5 12.5L20 32.5 7.5 20Z M11.2 11.2h17.6v17.6H11.2Z"/><circle cx="20" cy="20" r="2"/></svg><span>Atlas harmonique</span></div>
+    <nav class="sections" aria-label="Navigation principale"><a href="index.html" aria-current="page">Atelier</a><a href="planches.html">Planches <span>↗</span></a></nav>
+    <div class="edition"><i></i> Édition web · 03</div>
+  </header>
+  <main>
+    <div class="intro-studio"><div><p class="eyebrow"><span class="short-rule"></span> Harmonie &amp; rythme</p><h1>Atelier de composition</h1></div>
+      <p>Dessinez une suite d’accords, choisissez son rythme et jouez-la à votre façon.</p>
+    </div>
+    <section class="arrangement" aria-labelledby="loop-title">
+      <div class="loop-top"><div><p class="micro" id="arr-sign">Arrangement</p><h2 id="loop-title">Ma boucle</h2></div>
+        <div class="transport"><label class="count-input">Nombre de mesures <select id="measure-count" title="Une mesure par accord ; agrandir répète la suite."></select></label>
+          <button id="mix" class="primary">▶ Jouer la boucle</button></div>
+      </div>
+      <p class="arr-guide">Une case par mesure. Cliquez pour écouter et modifier, ou <a href="planches.html">dessinez votre chemin sur une planche ↗</a>.</p>
+      <div id="bars" class="bars" aria-label="Mesures de la boucle"></div>
+      <div class="edit-bar" id="edit-bar" hidden><span id="bar-label"></span>
+        <button id="left" aria-label="Déplacer la mesure vers la gauche">←</button><button id="right" aria-label="Déplacer la mesure vers la droite">→</button>
+        <button id="rest">Silence</button><button id="remove">Retirer</button><button id="deselect" aria-label="Fermer la sélection de mesure">×</button>
+      </div>
+      <div class="loop-foot"><fieldset class="layers"><legend class="sr-only">Pistes à inclure dans la boucle et le MIDI</legend>
+        <label><input id="layer-chords" type="checkbox"> Accords</label><label><input id="layer-circle" type="checkbox"> Cercle</label><label><input id="layer-poly" type="checkbox"> Polyrythmie</label>
+      </fieldset><span class="bar-actions"><button id="undo-bars" disabled>Annuler la dernière édition</button><span id="bar-count" class="smallcode"></span></span></div>
+      <div class="perform"><h3>Interprétation</h3><div id="settings" class="settings"></div></div>
+    </section>
+    <nav class="tools" aria-label="Outils de composition">
+      <a href="#harmonie" data-tab="harmonie"><small>01</small> Accords voisins</a>
+      <a href="#cercle" data-tab="cercle"><small>02</small> Cercle rythmique</a>
+      <a href="#polyrythmie" data-tab="polyrythmie"><small>03</small> Polyrythmie</a>
+    </nav>
+    <div id="from-board" class="from-board" hidden></div>
+    <section class="instrument" id="harmonie" aria-labelledby="h-title">
+      <figure class="visual"><div class="visual-head"><span>FIG. 05</span> Voisinage du Tonnetz</div>
+        <svg id="tonnetz" viewBox="0 0 500 330" role="group" aria-label="Triangle de l’accord et trois transformations"></svg>
+        <figcaption>Chaque sommet représente une note. Cliquez sur un triangle pour entendre son accord.</figcaption>
+      </figure>
+      <div class="guide-side"><p class="eyebrow">Atelier 01 / Harmonie</p><h2 id="h-title">Accords voisins</h2>
+        <p class="description">Gardez deux notes d’un accord et faites bouger la troisième. Chacun des trois voisins propose une autre couleur.</p>
+        <div class="fields"><label>Fondamentale <select id="root"></select></label><label>Mode <select id="quality"><option value="major">Majeur</option><option value="minor">Mineur</option></select></label></div>
+        <div id="chord-readout" class="readout" aria-live="polite"></div>
+        <div class="buttons"><button id="audition">Écouter l’accord</button><button id="add" class="gold">+ Ajouter à la boucle</button><button id="replace" hidden>Remplacer la mesure</button></div>
+        <details class="lesson"><summary>À essayer au clavier</summary><p>Partez de C. Cliquez sur L pour aller vers Em : mi et sol restent sous les doigts, do descend à si. Ajoutez les deux accords à une boucle, puis essayez R à la place de L.</p><p>P change le mode sur la même fondamentale. R mène au relatif. L échange la fondamentale d’une triade majeure avec sa sensible, ou effectue le trajet inverse depuis une triade mineure.</p></details>
+      </div>
+    </section>
+    <section class="instrument" id="cercle" aria-labelledby="c-title" hidden>
+      <figure class="visual"><div class="visual-head"><span>FIG. 06</span> Frappes sur un cycle</div>
+        <svg id="circle-svg" viewBox="0 0 500 330" role="group" aria-label="Pas du cercle rythmique"></svg>
+        <figcaption>Le premier pas est à midi. Cliquez sur les points pour écrire votre motif.</figcaption>
+      </figure>
+      <div class="guide-side"><p class="eyebrow">Atelier 02 / Rythme</p><h2 id="c-title">Cercle rythmique</h2>
+        <p class="description">Un tour vaut une mesure. Répartissez les frappes aussi régulièrement que possible, puis décalez ou retouchez le motif à l’oreille.</p>
+        <div class="fields"><label>Pas par mesure <select id="steps"></select></label><label>Frappes à répartir <select id="hits"></select></label></div>
+        <div class="buttons"><button id="distribute" class="gold">Répartir les frappes</button><button id="rotate-l" aria-label="Décaler le motif d’un pas en arrière">← 1 pas</button><button id="rotate-r" aria-label="Décaler le motif d’un pas en avant">1 pas →</button></div>
+        <div id="circle-info" class="readout" aria-live="polite"></div>
+        <label class="pattern-chords"><input type="checkbox" id="rhythmic-chords"> Jouer les accords sur les frappes du cercle</label>
+        <button id="solo-circle" class="solo">▷ Écouter le motif seul</button>
+        <details class="lesson"><summary>À essayer en tapant des mains</summary><p>Choisissez 8 pas et 3 frappes, puis répartissez-les. Tapez les trois attaques sur les pas 1, 4 et 7. Faites tourner le motif d’un pas : les intervalles restent 3, 3, 2, mais les accents changent de place par rapport au début de mesure.</p></details>
+      </div>
+    </section>
+    <section class="instrument" id="polyrythmie" aria-labelledby="p-title" hidden>
+      <figure class="visual"><div class="visual-head"><span>FIG. 07</span> Deux voix, une mesure</div>
+        <svg id="poly-svg" viewBox="0 0 500 330" role="img" aria-label="Deux anneaux représentant les attaques des deux voix"></svg>
+        <figcaption>Les deux anneaux partent de midi et terminent leur tour ensemble.</figcaption>
+      </figure>
+      <div class="guide-side"><p class="eyebrow">Atelier 03 / Rythme</p><h2 id="p-title">Polyrythmie</h2>
+        <p class="description">Faites tenir deux pulsations régulières dans la même mesure. Écoutez les mains séparément, puis cherchez les frappes qui tombent ensemble.</p>
+        <div class="fields"><label>Frappes graves <select id="ratio-a"></select></label><label>Frappes aiguës <select id="ratio-b"></select></label></div>
+        <div class="hands"><label><input id="hand-a" type="checkbox"> Grave</label><label><input id="hand-b" type="checkbox"> Aigu</label></div>
+        <div id="poly-info" class="readout" aria-live="polite"></div>
+        <label class="pattern-chords"><input type="checkbox" id="poly-chords"> Jouer les accords sur les deux voix actives</label>
+        <button id="solo-poly" class="solo">▷ Écouter les deux voix</button>
+        <details class="lesson"><summary>À essayer à deux mains</summary><p>Réglez 3 frappes graves contre 2 aiguës. Comptez six subdivisions régulières : la main gauche joue sur 1, 3, 5 et la droite sur 1, 4. Gardez la main gauche seule un tour, puis faites entrer la droite.</p></details>
+      </div>
+    </section>
+    <section class="files" aria-labelledby="files-title"><div><h2 id="files-title">Garder cette idée</h2><p id="save-state">Votre boucle se conserve dans ce navigateur.</p></div>
+      <div class="buttons"><button id="save">Sauvegarder l’idée</button><button id="open">Ouvrir une idée</button><button id="midi" class="gold">Exporter en MIDI ↓</button></div>
+      <input hidden id="file-input" type="file" accept=".json,application/json">
+    </section>
+    <div id="notice" role="status"></div>
+    <details class="notes bibli"><summary>Sources et pistes à explorer</summary><div class="notes-grid">
+      <div><h3>Outils de Mathémusique</h3><p>Paul Lascabettes a conçu le Cercle rythmique et créé la chaîne Mathémusique. Corentin Guichaoua est le développeur principal du Cercle rythmique et du Tonnetz. Les trois ateliers de cette page sont des réalisations locales originales.</p>
+        <p class="links"><a href="https://www.mathemusique.fr/projets/lamamu" target="_blank" rel="noopener">Équipe et projet LaMaMu ↗</a><a href="https://rhythm-circle.com/" target="_blank" rel="noopener">Rhythm Circle ↗</a><a href="https://thetonnetz.com/" target="_blank" rel="noopener">The Tonnetz ↗</a></p></div>
+      <div><h3>Du geste à la théorie</h3><p>Pour prolonger l’atelier, comparez les polygones rythmiques, puis suivez les notes communes entre deux triangles du Tonnetz.</p>
+        <p class="links"><a href="https://youtu.be/8G8qko7NZdE" target="_blank" rel="noopener">Vidéo sur les rythmes euclidiens ↗</a><a href="https://youtu.be/82_lhW1-Zvc" target="_blank" rel="noopener">Vidéo sur la polyrythmie ↗</a><a href="https://cgm.cs.mcgill.ca/~godfried/rhythm.html" target="_blank" rel="noopener">Travaux de G. Toussaint ↗</a><a href="https://viva.pressbooks.pub/openmusictheory/chapter/neo-riemannian-triadic-progressions/" target="_blank" rel="noopener">Transformations P, L, R ↗</a></p></div>
+    </div></details>
+  </main>
+  <footer><a class="carnet-link" href="../index.html">Retour à Codes / Web</a><span>Atelier de composition · Édition 03</span></footer>
+  <noscript>Activez JavaScript pour jouer et modifier la boucle.</noscript>
+</body></html>

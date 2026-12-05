@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101416">
+  <meta name="description" content="Écoute les accords de la roue et compose ton propre chemin harmonique.">
+  <title>Atlas harmonique · La roue des accords</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="composition.css">
+  <script>window.planches = [];</script>
+  <script defer src="donnees/01-roue.js"></script>
+  <script defer src="donnees/02-dominantes-do.js"></script>
+  <script defer src="donnees/03-cycle.js"></script>
+  <script defer src="donnees/04-diminues.js"></script>
+  <script defer src="musique.js"></script>
+  <script defer src="lecture.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12.5"/><path d="m20 7.5 12.5 12.5L20 32.5 7.5 20Z M11.2 11.2h17.6v17.6H11.2Z"/><circle cx="20" cy="20" r="2"/></svg>
+      <span>Atlas harmonique</span>
+    </div>
+    <nav class="studio-nav" aria-label="Navigation principale"><a href="index.html">← Atelier de composition</a></nav>
+    <div class="edition"><i></i> Édition web</div>
+  </header>
+  <main>
+    <div class="workbench">
+      <section class="intro" aria-labelledby="board-title">
+        <p class="eyebrow"><span class="short-rule"></span><span id="plate-number"></span></p>
+        <h1 id="board-title">La roue des accords</h1>
+        <p id="intro-text" class="lede"></p>
+        <div class="legend" id="legend" aria-label="Familles d’accords"></div>
+      </section>
+      <figure class="plate" aria-labelledby="board-title">
+        <div class="plate-top">
+          <span id="figure-label" class="micro"></span>
+          <div class="notation" role="group" aria-label="Notation des accords">
+            <button id="english" type="button" aria-pressed="true">C D E</button>
+            <button id="french" type="button" aria-pressed="false">Do Ré Mi</button>
+          </div>
+        </div>
+        <div class="plot-scroll" id="plot-scroll">
+          <div class="plot" id="plot">
+            <svg id="diagram" viewBox="0 0 800 800" role="group" aria-labelledby="svg-title svg-desc"></svg>
+          </div>
+        </div>
+        <figcaption>
+          <button id="plot-record" class="plot-record" type="button" aria-pressed="false">Saisir les clics</button><span class="caption-text">Cliquez sur un accord pour l’entendre.</span>
+          <div class="zoom-controls" role="group" aria-label="Zoom sur la planche">
+            <button id="zoom-out" aria-label="Réduire la planche">−</button>
+            <output id="zoom-value">100 %</output>
+            <button id="zoom-in" aria-label="Agrandir la planche">+</button>
+          </div>
+        </figcaption>
+      </figure>
+      <aside class="side" aria-label="Parcours et sommaire">
+        <section class="route-card" aria-labelledby="route-title">
+          <p class="micro">Composition libre</p>
+          <div class="route-head"><h2 id="route-title">Mon chemin</h2><span id="route-count"></span></div>
+          <p class="route-help">Cliquez pour écouter. « Nouveau chemin » part de zéro ; « Saisir les clics » prolonge la suite.</p>
+          <div class="route-tools"><button id="new-path" class="quiet-button">Nouveau chemin</button><button id="record" class="quiet-button" aria-pressed="false">Saisir les clics</button></div>
+          <div id="my-path" class="path-strip" aria-label="Mesures de mon chemin"></div>
+          <div class="route-tools"><button id="listen-path" class="light-button">▶ Écouter mon chemin</button><button id="undo-path" class="text-button" disabled>Annuler</button></div>
+          <p id="route-status" class="route-message" role="status"></p>
+          <details class="path-settings"><summary>Son, tempo et rythme <span id="sound-tag"></span></summary><div id="settings" class="settings"></div></details>
+          <p class="trail-key">Sur la planche : ligne pleine pour une flèche suivie, pointillés pour un saut libre.</p>
+          <a class="studio-link" href="index.html#harmonie">Modifier les mesures et les rythmes dans l’atelier →</a>
+        </section>
+        <div class="example">
+          <div class="example-head"><span class="micro" id="example-kind"></span><span id="example-ref"></span></div>
+          <div class="example-line"><h2 id="example-title"></h2><button id="next-example" type="button" hidden></button></div>
+          <p class="sequence" id="sequence"></p>
+          <div class="action-row">
+            <button id="trace" class="light-button" aria-pressed="false">Voir le tracé</button>
+            <button id="listen" class="quiet-button">Écouter</button>
+          </div>
+        </div>
+        <nav aria-label="Choisir une planche">
+          <div class="nav-title"><h2>Les planches</h2><span class="micro">01 — 04</span></div>
+          <div id="board-list"></div>
+        </nav>
+      </aside>
+      <section class="inspector" aria-label="Fiche de l’accord">
+        <div class="inspect-heading"><span class="micro">Fiche de l’accord</span><button id="clear" class="text-button" hidden>Effacer la sélection</button></div>
+        <div id="inspection" aria-live="polite"></div>
+      </section>
+    </div>
+    <details class="notes"><summary>Repères de transcription</summary>
+      <div class="notes-grid"><div><h3>Lecture de la planche</h3><p id="guide"></p><p id="reconstruction"></p></div>
+        <div><h3>Source</h3><p>Reconstitution locale d’après la vidéo de Brian Calli Music présentant <em>Armonía Ilustrada</em>. Les couleurs distinguent les familles d’accords. Chaque pointe indique un sens de parcours.</p>
+          <p class="links"><a href="https://www.facebook.com/share/v/19ZZJoEUUB/" target="_blank" rel="noopener noreferrer">Vidéo d’origine ↗</a> <a href="https://briancallimusic.com/es/libro/ai" target="_blank" rel="noopener noreferrer">Livre de Brian Calli ↗</a></p></div>
+      </div>
+    </details>
+  </main>
+  <footer><a class="carnet-link" href="../index.html">Retour à Codes / Web</a><span>D’après <em>Armonía Ilustrada</em> · Brian Calli</span></footer>
+  <p id="status" class="sr-only" role="status"></p>
+  <noscript>Activez JavaScript pour afficher les accords et les flèches de la planche.</noscript>
+</body>
+</html>
