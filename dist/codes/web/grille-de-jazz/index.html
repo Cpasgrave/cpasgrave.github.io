@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193e30">
+  <meta name="description" content="Écris ta grille, explore les substitutions jazz et joue les accords au piano ou à la guitare.">
+  <title>Grille de jazz · Cpasgrave</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><img src="./icon.svg" alt="" width="42" height="42"><span>Grille de <em>jazz</em></span></div>
+    <nav aria-label="Outils"><button data-act="library"><i data-icon="library"></i><span>Mes morceaux</span></button><button data-act="settings" aria-label="Réglages"><i data-icon="settings"></i><span>Réglages</span></button></nav>
+  </div></header>
+  <main>
+    <section class="song-head" aria-labelledby="song-title">
+      <div><div class="overline"><span class="score-mark" aria-hidden="true">𝄢</span> Feuille d’accords</div>
+        <div class="title-row"><h1 id="song-title"></h1><button class="icon subtle" data-act="song" aria-label="Modifier le morceau"><i data-icon="edit"></i></button></div>
+        <div id="metadata" class="metadata"></div>
+      </div>
+      <button class="primary transport" data-act="play" id="transport"></button>
+    </section>
+    <section class="form-strip" aria-label="Structure du morceau">
+      <span class="form-label"><i data-icon="structure"></i> Forme</span><div id="form-chips" class="form-chips"></div>
+      <button class="strip-edit" data-act="form" aria-label="Modifier la forme"><i data-icon="edit"></i><span>Modifier</span></button>
+    </section>
+    <div class="workspace">
+      <div class="left-column">
+        <section class="panel grid-panel" aria-labelledby="grid-title">
+          <div class="panel-heading"><h2 id="grid-title">Grille d’accords</h2><button class="quiet" data-act="quick"><i data-icon="type"></i> Saisie rapide</button></div>
+          <div class="section-row"><div id="sections" class="section-tabs"></div><button data-act="section" class="icon subtle" aria-label="Modifier la section" title="Modifier la section"><i data-icon="edit"></i></button></div>
+          <div id="measures" class="measures"></div>
+          <div class="grid-foot"><button class="add-measure" data-act="add"><i data-icon="plus"></i> Ajouter une mesure</button><span id="bar-count"></span></div>
+          <div id="version"></div>
+        </section>
+        <section class="panel substitutions" aria-labelledby="sub-title">
+          <div class="panel-heading"><h2 id="sub-title">Substitutions</h2><button class="icon subtle" data-act="sources" aria-label="Méthodes et sources"><i data-icon="book"></i></button></div>
+          <div class="sub-tools"><span id="sub-context"></span><label><span class="sr">Niveau maximal</span><select id="level"></select></label></div>
+          <div id="suggestions"></div>
+        </section>
+      </div>
+      <aside id="inspector-host"></aside>
+    </div>
+    <footer><span><i data-icon="save"></i><span id="saved">Sauvegarde sur cet appareil</span></span><a href="https://cpasgrave.github.io/codes/web/">Recueil Cpasgrave</a></footer>
+  </main>
+  <dialog id="modal"><div id="modal-inner"></div></dialog>
+  <dialog id="instrument-sheet" aria-label="Accord sélectionné"><div id="sheet-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Active JavaScript pour ouvrir l’éditeur de grilles.</noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
