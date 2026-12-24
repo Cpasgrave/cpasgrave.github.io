@@ -11,6 +11,7 @@
   const colors = { [BLACK]: 'Noirs', [WHITE]: 'Blancs' };
   const orientations = { horizontal: 'Horizontale', vertical: 'Verticale' };
   const errors = {
+    wallsFirst: 'Pose d’abord toutes les barrières.',
     occupied: 'Cette intersection est déjà occupée.',
     bounds: 'Choisissez une intersection du plateau.',
     stock: 'Ce joueur a posé toutes ses barrières.',
@@ -83,7 +84,7 @@
     const frame = frames[index];
     ({game, phase, count, countApproval} = frame);
     dead = new Set(frame.dead);
-    mode = 'stone';
+    mode = rules.placingWalls(game) ? 'wall' : 'stone';
     hover = pending = keyboard = null;
     aim.textContent = '';
     announce(frame.label);
@@ -109,7 +110,7 @@
   function requestComputer() {
     if (!computerTurn() || worker) return;
     try {
-      const current = new Worker('ai-worker.js?v=niveau1');
+      const current = new Worker('ai-worker.js?v=pose1');
       worker = current;
       current.onmessage = ({data}) => {
         if (current !== worker) return;
@@ -231,7 +232,7 @@
         : 'Visez une intersection libre pour poser la pierre.';
     const locked = computerTurn();
     byId('move-hint').textContent = locked ? (worker ? 'L’IA choisit son coup.' : 'Utilisez les flèches ou relancez le coup des Blancs.') : hint;
-    stoneMode.disabled = byId('pass').disabled = locked;
+    stoneMode.disabled = byId('pass').disabled = locked || rules.placingWalls(game);
     stoneMode.setAttribute('aria-pressed', String(!wall));
     wallMode.setAttribute('aria-pressed', String(wall));
     wallMode.disabled = rotateButton.disabled = locked || game.stock[game.turn] === 0;
@@ -275,6 +276,7 @@
   }
 
   function turnLabel() {
+    if (rules.placingWalls(game)) return colors[game.turn] + ' · Pose des barrières';
     if (computerTurn()) return worker ? 'Les Blancs réfléchissent…' : 'Aux Blancs de jouer';
     if (phase === 'play') return 'Aux ' + colors[game.turn] + ' de jouer';
     if (phase === 'count') return 'Décompte';
@@ -349,9 +351,9 @@
     allowHistory = options.querySelector('[data-history]').checked;
     if (restartDialog.open) restartDialog.close();
     byId('estimate').open = false;
-    game = rules.createGame(size);
+    game = rules.createGame(size, options.querySelector('[data-walls]').value === 'first');
     phase = 'play';
-    mode = 'stone';
+    mode = rules.placingWalls(game) ? 'wall' : 'stone';
     orientation = 'horizontal';
     cancelWallDrag();
     hover = pending = keyboard = null;
@@ -434,7 +436,7 @@
       game = result.game;
     }
     cancelWallDrag();
-    mode = 'stone';
+    mode = rules.placingWalls(game) ? 'wall' : 'stone';
     hover = pending = keyboard = null;
     aim.textContent = '';
     record(move, label);
@@ -633,6 +635,7 @@
   byId('restart').addEventListener('click', () => {
     byId('restart-note').hidden = phase === 'done';
     restartDialog.querySelector('[data-opponent]').value = computer ? 'computer' : 'human';
+    restartDialog.querySelector('[data-walls]').value = game.wallsFirst ? 'first' : 'during';
     restartDialog.querySelector('[data-history]').checked = allowHistory;
     displayLevel(restartDialog.querySelector('[data-ai-level]'), computerLevel);
     showSoloOptions(restartDialog);

@@ -7,10 +7,12 @@
   const KOMI = 6.5;
   const other = player => 3 - player;
 
-  function createGame(size) {
+  const placingWalls = game => game.wallsFirst && Boolean(game.stock[game.turn]);
+
+  function createGame(size, wallsFirst = false) {
     if (!Object.hasOwn(STOCK, size)) throw new RangeError('Taille de plateau invalide');
     return {
-      size,
+      size, wallsFirst,
       stones: new Uint8Array(size * size),
       edges: new Uint8Array(size * size * 2),
       walls: [],
@@ -59,6 +61,7 @@
 
   function play(game, move) {
     if (game.passes >= 2) return { error: 'finished' };
+    if (placingWalls(game) && move.type !== 'wall') return { error: 'wallsFirst' };
     const { size, turn } = game;
     const { type, row, col, orientation } = move;
     const stones = game.stones.slice();
@@ -143,7 +146,7 @@
   }
 
   function pass(game) {
-    if (game.passes >= 2) return game;
+    if (game.passes >= 2 || placingWalls(game)) return game;
     return {
       ...game,
       turn: other(game.turn),
@@ -190,7 +193,7 @@
     return { captures, territory, ownership, totals };
   }
 
-  const rules = { BLACK, WHITE, STOCK, KOMI, createGame, play, pass, score, groupAt, neighbors };
+  const rules = { BLACK, WHITE, STOCK, placingWalls, KOMI, createGame, play, pass, score, groupAt, neighbors };
   if (typeof module === 'object') module.exports = rules;
   else globalThis.GoridorRules = rules;
 })();

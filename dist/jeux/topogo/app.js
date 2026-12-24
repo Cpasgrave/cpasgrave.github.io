@@ -9,6 +9,7 @@
   const colors = { [BLACK]: 'Noirs', [WHITE]: 'Blancs' };
   const cellNames = ['', 'pierre noire', 'pierre blanche', 'barrière'];
   const errors = {
+    wallsFirst: 'Pose d’abord toutes les barrières.',
     edge: 'La barrière dépasse du plateau.',
     occupied: 'Cette intersection est déjà occupée.',
     stock: 'Cette barrière a déjà été utilisée.',
@@ -42,12 +43,12 @@
     $('message').hidden = !message;
   }
 
-  function create(size, mode = opponent) {
+  function create(size, mode = opponent, wallsFirst = false) {
     stopComputer();
     opponent = mode;
-    history = [rules.createGame(size)];
+    history = [rules.createGame(size, wallsFirst)];
     view = 0;
-    selection = 0;
+    selection = rules.placingWalls(live()) ? (live().stock[live().turn][2] ? 2 : 1) : 0;
     orientation = 'horizontal';
     hovered = null;
     focusPoint = (size * size - 1) / 2;
@@ -77,7 +78,7 @@
         : 'Le calcul des Blancs a été interrompu. Tu peux le relancer.');
     };
     try {
-      const current = new Worker('ai-worker.js?v=groupes5');
+      const current = new Worker('ai-worker.js?v=pose1');
       worker = current;
       computerFailed = false;
       announce();
@@ -200,14 +201,17 @@
 
     let status = 'Aux ' + colors[game.turn] + ' de jouer';
     if (reviewing()) status = 'Historique';
+    else if (rules.placingWalls(game)) status = colors[game.turn] + ' · Pose des barrières';
     else if (counted) status = finished ? winner() : 'Décompte';
     else if (computerTurn()) status = worker ? 'L’IA réfléchit…' : 'Tour de l’IA';
     if ($('status').textContent !== status) $('status').textContent = status;
 
     if (!play) return;
+    const opening = rules.placingWalls(game);
+    $('pass').disabled = opening;
     for (const [index, button] of tools.entries()) {
       button.hidden = index === 1 && !STOCK[game.size][1];
-      button.disabled = index > 0 && !game.stock[game.turn][index];
+      button.disabled = index === 0 ? opening : !game.stock[game.turn][index];
       button.setAttribute('aria-pressed', String(index === selection));
       drawing.sample(samples[index], index, game.turn);
     }
@@ -299,7 +303,7 @@
   function commit(game) {
     history.push(game);
     view = history.length - 1;
-    selection = 0;
+    selection = rules.placingWalls(live()) ? (live().stock[live().turn][2] ? 2 : 1) : 0;
     hovered = null;
     if (game.passes >= 2) {
       dead = rules.suggestDead(game);
@@ -476,6 +480,7 @@
   $('open-new').addEventListener('click', () => {
     setup.elements.size.value = live().size;
     setup.elements.opponent.value = opponent;
+    setup.elements.walls.value = live().wallsFirst ? 'first' : 'during';
     showSoloOptions();
     showLevel(setupLevel, computerLevel);
     $('restart-warning').hidden = history.length === 1 || finished;
@@ -491,7 +496,7 @@
     const mode = setup.elements.opponent.value;
     if (mode === 'computer') computerLevel = setupLevel.querySelector('input').valueAsNumber;
     showLevel(matchLevel.querySelector('[data-level-control]'), computerLevel);
-    create(Number(setup.elements.size.value), mode);
+    create(Number(setup.elements.size.value), mode, setup.elements.walls.value === 'first');
     newDialog.close();
   });
 

@@ -9,13 +9,13 @@
   <link rel="icon" type="image/jpeg" href="../../assets/avatar-cpasgrave.jpg">
   <link rel="preload" href="../quarto/fonts/The-Wildeast-FR.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=niveau1">
-  <script src="rules.js?v=mc2" defer></script>
+  <script src="rules.js?v=pose1" defer></script>
   <script src="life.js?v=vie1" defer></script>
   <script src="scoring.js?v=vie1" defer></script>
-  <script src="lecture.js?v=vie1" defer></script>
+  <script src="lecture.js?v=pose1" defer></script>
   <script src="board.js?v=bois1" defer></script>
   <script src="ai-level.js?v=niveau1" defer></script>
-  <script src="app.js?v=niveau1" defer></script>
+  <script src="app.js?v=pose1" defer></script>
   <link rel="stylesheet" href="../../assets/retour-jeux.css?v=1">
   <script src="../../assets/retour-jeux.js?v=1" defer></script>
 </head>
@@ -47,6 +47,12 @@
       <section class="setup panel" id="setup" aria-labelledby="setup-title">
         <h2 id="setup-title">Nouvelle partie</h2>
         <div class="game-options">
+          <label>Pose des barrières
+            <select data-walls>
+              <option value="during">Pendant la partie</option>
+              <option value="first">En début de partie</option>
+            </select>
+          </label>
           <label>Adversaire
             <select data-opponent>
               <option value="human">Deuxième joueur</option>
@@ -165,8 +171,9 @@
       <form method="dialog"><button class="button quiet close-button" aria-label="Fermer" autofocus>×</button></form>
     </div>
     <div class="rules-copy">
-      <p>Les Noirs commencent. À chaque tour, posez une pierre, posez une barrière ou passez. Les pierres se posent sur les intersections libres.</p>
+      <p>Les Noirs commencent. En mode « Pendant la partie », à chaque tour, posez une pierre, posez une barrière ou passez. Les pierres se posent sur les intersections libres.</p>
       <h3>Barrières et libertés</h3>
+      <p>En mode « En début de partie », les joueurs posent toutes leurs barrières à tour de rôle, sans passer. Les Noirs posent ensuite la première pierre.</p>
       <p>Glissez la barrière de sa réserve jusqu’à une rigole, ou sélectionnez-la puis visez un croisement. La flèche dans la réserve la fait pivoter. À la souris, vous pouvez aussi appuyer sur R pendant le glissement.</p>
       <p>Une barrière occupe deux segments d’une rigole et coupe les deux liens qu’elle traverse. Elle agit comme un bord pour les libertés, les groupes et le territoire.</p>
       <p>À la pose, chaque segment doit avoir au moins une intersection vide d’un côté. Chaque groupe, y compris une pierre isolée, doit garder au moins une liberté après la pose des deux segments. Ces conditions valent pour les deux couleurs.</p>
@@ -191,6 +198,12 @@
     </div>
     <p id="restart-note">La partie en cours sera remplacée.</p>
     <div class="game-options">
+      <label>Pose des barrières
+        <select data-walls>
+          <option value="during">Pendant la partie</option>
+          <option value="first">En début de partie</option>
+        </select>
+      </label>
       <label>Adversaire
         <select data-opponent>
           <option value="human">Deuxième joueur</option>

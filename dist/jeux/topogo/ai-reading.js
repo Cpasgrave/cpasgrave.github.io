@@ -240,13 +240,14 @@
 
   function ranked(game, info, random, includeDistantWalls = true) {
     const stones = [], walls = [];
+    const opening = rules.placingWalls(game);
     const nearStones = point => Math.min(info.distance[BLACK][point], info.distance[WHITE][point]) <= 2;
     for (let point = 0; point < game.board.length; point++) {
       if (game.board[point]) continue;
-      stones.push({ move: stone(point), rank: stoneRank(game, info, point) + .42 * random() });
+      if (!opening) stones.push({ move: stone(point), rank: stoneRank(game, info, point) + .42 * random() });
       for (const move of wallCandidates(game, point, false)) {
         const points = availablePoints(game, move);
-        if (!points || (!includeDistantWalls && !points.some(nearStones))) continue;
+        if (!points || (!opening && !includeDistantWalls && !points.some(nearStones))) continue;
         walls.push({ move, rank: wallRank(game, info, points) + .30 * random() });
       }
     }

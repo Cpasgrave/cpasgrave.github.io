@@ -1,6 +1,6 @@
 'use strict';
-importScripts('rules.js?v=mc2', 'life.js?v=vie1', 'scoring.js?v=vie1', 'lecture.js?v=niveau1',
-  'monte-carlo.js?v=niveau1', 'ai-level.js?v=niveau1');
+importScripts('rules.js?v=pose1', 'life.js?v=vie1', 'scoring.js?v=vie1', 'lecture.js?v=pose1',
+  'monte-carlo.js?v=pose1', 'ai-level.js?v=niveau1');
 async function publishedWeights() {
   try {
     const response = await fetch('modele-9.json?v=vie1');

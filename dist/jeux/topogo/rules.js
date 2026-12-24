@@ -10,10 +10,12 @@
   });
   const other = player => 3 - player;
 
-  function createGame(size) {
+  const placingWalls = game => game.wallsFirst && Boolean((game.stock[game.turn][1] || game.stock[game.turn][2]));
+
+  function createGame(size, wallsFirst = false) {
     if (!Number.isInteger(size) || !Object.hasOwn(STOCK, size)) throw new RangeError('Taille inconnue');
     return {
-      size,
+      size, wallsFirst,
       board: new Uint8Array(size * size),
       walls: [],
       stock: [null, { ...STOCK[size] }, { ...STOCK[size] }],
@@ -60,6 +62,7 @@
 
   function play(game, move) {
     if (game.passes >= 2) return { error: 'scoring' };
+    if (placingWalls(game) && move.type !== 'wall') return { error: 'wallsFirst' };
     const { size, turn } = game;
     const { type, point, length, orientation } = move;
     const isWall = type === 'wall';
@@ -111,7 +114,7 @@
   }
 
   function pass(game) {
-    if (game.passes >= 2) return game;
+    if (game.passes >= 2 || placingWalls(game)) return game;
     return {
       ...game,
       turn: other(game.turn),
@@ -459,7 +462,7 @@
     return { captures, territory, ownership, regions, claimants, living, totals };
   }
 
-  const rules = { EMPTY, BLACK, WHITE, WALL, KOMI, STOCK, createGame, neighbors, groupAt, wallPoints, play, pass, suggestDead, score };
+  const rules = { EMPTY, BLACK, WHITE, WALL, KOMI, STOCK, placingWalls, createGame, neighbors, groupAt, wallPoints, play, pass, suggestDead, score };
   if (typeof module === 'object') module.exports = rules;
   else globalThis.TopogoRules = rules;
 })();

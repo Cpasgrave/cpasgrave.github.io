@@ -155,19 +155,20 @@
 
   function ranked(game, info, random) {
     const stones = [], walls = [];
+    const opening = rules.placingWalls(game);
     const eyes = life.eyeMoves(game, info.life);
     const {size} = game;
     // Jitter only breaks similar strategic choices. Clear tactical priorities stay ordered.
     for (let p = 0; p < game.stones.length; p++) {
       const row = Math.floor(p / size), col = p % size;
-      if (!game.stones[p]) {
+      if (!opening && !game.stones[p]) {
         const rank = stoneRank(game, info, p) + (eyes.stones.has(p) ? 10 : 0);
         if (Number.isFinite(rank)) stones.push({move:{type:'stone', row, col}, rank:rank + .85 * random()});
       }
-      if (game.stock[game.turn] && row < size-1 && col < size-1 && info.occupied > 1) {
+      if (game.stock[game.turn] && row < size-1 && col < size-1 && (opening || info.occupied > 1)) {
         for (const horizontal of [false,true]) {
           const rank = wallRank(game, info, p, horizontal) + (eyes.walls.has(2*p+Number(horizontal)) ? 10 : 0);
-          if (rank < -.9) continue;
+          if (!opening && rank < -.9) continue;
           walls.push({move:{type:'wall', row, col, orientation:horizontal ? 'horizontal' : 'vertical'}, rank:rank + .45*random()});
         }
       }
@@ -194,7 +195,7 @@
     const rest = [];
     for (let p = 0; p < stones.length; p++) {
       const row = Math.floor(p / size), col = p % size;
-      if (!stones[p] && !knownStones[p]) {
+      if (!rules.placingWalls(game) && !stones[p] && !knownStones[p]) {
         // These intersections failed the stone heuristic, e.g. filling an eye.
         rest.push({move:{type:'stone', row, col}, rank:-9 + .4 * random()});
       }
